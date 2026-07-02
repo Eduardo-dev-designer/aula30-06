@@ -59,3 +59,28 @@ body {
 #titulo_6 {
     color: white;
 }
+#titulo_brasil:hover {
+    color: red;
+    text-decoration: line-through;
+}
+
+#titulo_argentina:hover {
+    color: green;
+    font font-weight: bold;
+}
+
+body {
+    background-color: white;
+    color: black;
+    transition: 0.3s;
+}
+
+.dark {
+    background-color: #1f1f1f;
+    color: white;
+}
+
+button {
+    padding: 10px;
+    cursor: pointer;
+}
