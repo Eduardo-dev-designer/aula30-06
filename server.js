@@ -18,10 +18,19 @@ const PORT = 3000;
 const servidor = HTTP.createServer(async (req, res) => {
 
     if (req.url === '/api/usuarios' && req.method === "GET") {
-        const usuarios = db.prepare('SELECT * FROM usuarios ORDER by ID DESC').all();
+
+        const usuarios = db
+            .prepare('SELECT * FROM usuarios ORDER BY id DESC')
+            .all();
+
+        res.writeHead(200, {
+            "Content-Type": "application/json"
+        });
+
+        res.end(JSON.stringify(usuarios));
+
         return;
     }
-
     if (req.url === '/api/usuarios' && req.method === "POST") {
         let body = '';
         for await (const pedaco of req) body += pedaco;
